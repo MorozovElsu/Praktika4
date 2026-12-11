@@ -1,22 +1,14 @@
-html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
-
-body {
-  margin-bottom: 60px;
-}
+* { box-sizing: border-box; }
+body { margin: 0; background: #edf2f4; color: #172f39; font: 16px/1.5 Arial,sans-serif; }
+main { max-width: 650px; margin: 40px auto; padding: 32px clamp(18px,5vw,44px); background: white; border-top: 5px solid #236c71; border-radius: 8px; }
+h1 { margin: 0 0 20px; font-size: clamp(24px,5vw,32px); }
+label { display: block; margin: 14px 0 4px; font-weight: bold; }
+input,select,textarea { width: 100%; padding: 10px 12px; border: 1px solid #89999c; border-radius: 5px; background: white; font: inherit; }
+textarea { resize: vertical; }
+button { margin-top: 18px; border: 0; border-radius: 5px; padding: 12px 20px; background: #175a60; color: white; font: inherit; cursor: pointer; }
+.notice { padding: 12px; border-left: 4px solid; }
+.success { background: #e8f4eb; }
+.danger, .field-validation-error { color: #922f26; }
+.danger { background: #fff3ef; }
+small { font-weight: normal; }
+@media(max-width:650px){main{margin:0 auto;border-radius:0;}}

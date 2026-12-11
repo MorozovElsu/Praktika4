@@ -1,117 +1,24 @@
-﻿@model NotifyWebApp.Models.NotificationViewModel
-
-@{
-    ViewData["Title"] = "Отправка уведомлений";
+@model NotifyWebApp.Models.NotificationViewModel
+<h1>Отправка уведомления</h1>
+@if (TempData["StatusMessage"] is string status) {
+    <p role="status" class="notice @TempData["StatusType"]">@status</p>
 }
-
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-
-            <div class="card shadow">
-                <div class="card-header bg-primary text-white">
-                    <h3 class="mb-0">Отправка уведомления</h3>
-                </div>
-
-                <div class="card-body">
-
-                    @if (TempData["StatusMessage"] != null)
-                    {
-                        <div class="alert alert-@TempData["StatusType"]">
-                            @TempData["StatusMessage"]
-                        </div>
-                    }
-
-                    <form asp-controller="Home"
-                          asp-action="Index"
-                          method="post"
-                          enctype="multipart/form-data">
-
-                        @Html.AntiForgeryToken()
-
-                        <div asp-validation-summary="ModelOnly"
-                             class="text-danger mb-3">
-                        </div>
-
-                        <div class="mb-3">
-                            <label asp-for="Recipient"
-                                   class="form-label">
-                                Email получателя
-                            </label>
-
-                            <input asp-for="Recipient"
-                                   class="form-control"
-                                   placeholder="example@mail.com" />
-
-                            <span asp-validation-for="Recipient"
-                                  class="text-danger">
-                            </span>
-                        </div>
-
-                        <div class="mb-3">
-                            <label asp-for="Subject"
-                                   class="form-label">
-                                Тема письма
-                            </label>
-
-                            <input asp-for="Subject"
-                                   class="form-control"
-                                   placeholder="Тема уведомления" />
-
-                            <span asp-validation-for="Subject"
-                                  class="text-danger">
-                            </span>
-                        </div>
-
-                        <div class="mb-3">
-                            <label asp-for="Message"
-                                   class="form-label">
-                                Текст сообщения
-                            </label>
-
-                            <textarea asp-for="Message"
-                                      class="form-control"
-                                      rows="6"
-                                      placeholder="Введите текст уведомления">
-                            </textarea>
-
-                            <span asp-validation-for="Message"
-                                  class="text-danger">
-                            </span>
-                        </div>
-
-                        <div class="mb-4">
-                            <label asp-for="Attachment"
-                                   class="form-label">
-                                Прикрепить файл
-                            </label>
-
-                            <input asp-for="Attachment"
-                                   type="file"
-                                   class="form-control" />
-
-                            <span asp-validation-for="Attachment"
-                                  class="text-danger">
-                            </span>
-
-                            <div class="form-text">
-                                Максимальный размер файла — 10 МБ.
-                            </div>
-                        </div>
-
-                        <button type="submit"
-                                class="btn btn-primary w-100">
-                            Отправить уведомление
-                        </button>
-
-                    </form>
-                </div>
-            </div>
-
-        </div>
-    </div>
+<form asp-action="Index" method="post" enctype="multipart/form-data">
+<div asp-validation-summary="ModelOnly"></div>
+<label asp-for="Channel">Канал связи</label>
+<select asp-for="Channel"><option value="Email">Электронная почта</option><option value="Telegram">Telegram</option></select>
+<span asp-validation-for="Channel"></span>
+<label asp-for="Recipient" id="recipientLabel">Получатель</label>
+<input asp-for="Recipient" required autocomplete="off">
+<span asp-validation-for="Recipient"></span>
+<div id="subjectRow">
+<label asp-for="Subject">Тема письма</label>
+<input asp-for="Subject" maxlength="200"><span asp-validation-for="Subject"></span>
 </div>
-
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-}
+<label asp-for="Message">Текст сообщения</label>
+<textarea asp-for="Message" rows="5" required></textarea><span asp-validation-for="Message"></span>
+<label asp-for="Attachment">Вложение <small>(до 10 МБ)</small></label>
+<input asp-for="Attachment" type="file"><span asp-validation-for="Attachment"></span>
+<button type="submit">Отправить уведомление</button>
+</form>
+<script src="~/js/site.js" asp-append-version="true"></script>

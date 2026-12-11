@@ -13,6 +13,12 @@ builder.Services.AddTransient<IEmailSender, EmailSender>();
 
 builder.Services.AddSingleton<NotificationLog>();
 
+builder.Services.AddHttpClient<TelegramSender>(client =>
+{
+    client.BaseAddress = new Uri("https://api.telegram.org/");
+    client.Timeout = TimeSpan.FromSeconds(60);
+}).RemoveAllLoggers();
+
 var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
@@ -34,3 +40,4 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.Run();
+

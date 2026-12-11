@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.DataProtection;
 
 using NotifyWebApp.Models;
 using NotifyWebApp.Services;
@@ -5,6 +6,7 @@ using NotifyWebApp.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
+builder.Services.AddDataProtection().UseEphemeralDataProtectionProvider();
 
 builder.Services.Configure<EmailSettings>(
     builder.Configuration.GetSection("EmailSettings"));
@@ -23,7 +25,12 @@ var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
+    app.UseExceptionHandler(handler => handler.Run(async context =>
+    {
+        context.Response.StatusCode = 500;
+        context.Response.ContentType = "text/plain; charset=utf-8";
+        await context.Response.WriteAsync("Не удалось обработать запрос.");
+    }));
     app.UseHsts();
 }
 
@@ -40,4 +47,5 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.Run();
+
 
